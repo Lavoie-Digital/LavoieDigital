@@ -41,58 +41,6 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "amethyste",
-    client: "Améthyste",
-    url: "https://amethystehairproductscanada.ca/",
-    domain: "amethystehairproductscanada.ca",
-    sector: "Soins capillaires professionnels",
-    location: "Québec",
-    year: "2026",
-    tag: "Boutique en ligne · Espace pro",
-    teaser:
-      "Boutique en ligne et portail professionnel pour une marque de soins capillaires fabriquée au Québec.",
-    image: "/travaux/amethyste.jpg",
-    imageAlt:
-      "Page d'accueil du site Améthyste, marque de soins capillaires professionnels au Québec",
-    title: "Améthyste — boutique en ligne et portail professionnel",
-    metaTitle: "Améthyste — étude de cas boutique en ligne",
-    metaDescription:
-      "Étude de cas : boutique en ligne bilingue et portail professionnel pour Améthyste, marque de soins capillaires fabriquée au Québec.",
-    intro:
-      "Améthyste conçoit et fabrique au Québec des soins capillaires professionnels haut de gamme. La marque vend à la fois au grand public et aux salons, deux clientèles avec des besoins complètement différents — et un seul site à construire.",
-    sections: [
-      {
-        heading: "Le mandat",
-        paragraphs: [
-          "Améthyste avait besoin d'une boutique en ligne capable de soutenir un positionnement premium, sans ressembler à un gabarit de plateforme e-commerce reconnaissable au premier coup d'œil. Le produit se vend par la sensation qu'il dégage : la présentation devait être à la hauteur de la formule.",
-          "Deuxième contrainte, plus structurante : la marque distribue aussi ses produits à des salons professionnels. Ces clients-là n'achètent pas au même prix, ni dans les mêmes quantités, ni avec le même parcours que le grand public. Il fallait deux expériences distinctes dans un seul site cohérent.",
-        ],
-      },
-      {
-        heading: "La réponse",
-        paragraphs: [
-          "Le site public est une boutique complète : catalogue, fiches produits détaillées, panier et paiement sécurisé. Chaque produit a sa propre page indexable, avec son contenu propre — la base pour être trouvé sur des recherches précises comme un nom de formule ou un type de soin.",
-          "En parallèle, un espace professionnel protégé par authentification donne aux salons partenaires leur propre accès. À côté, une section formation et un guide d'entretien, parce qu'une marque de soins professionnels vend autant son expertise que ses bouteilles.",
-          "Le tout est bilingue français-anglais, avec une section indiquant où trouver Améthyste en points de vente physiques.",
-        ],
-      },
-    ],
-    specs: [
-      { label: "Type", value: "Boutique en ligne + portail B2B" },
-      { label: "Secteur", value: "Cosmétique · Soins capillaires" },
-      { label: "Langues", value: "Français, anglais" },
-      { label: "Année", value: "2026" },
-    ],
-    delivered: [
-      "Catalogue et fiches produits indexables individuellement",
-      "Panier et paiement sécurisé",
-      "Espace professionnel avec authentification",
-      "Section formation et guide d'entretien",
-      "Localisateur de points de vente",
-      "Site bilingue français-anglais",
-    ],
-  },
-  {
     slug: "lm-gestion-immobiliere",
     client: "LM Gestion Immobilière",
     url: "https://lmgestionimmobiliere.ca/",
@@ -152,6 +100,58 @@ export const PROJECTS: Project[] = [
       "États de compte, facturation récurrente et relance des retards",
       "Référencement local sur la région du Saguenay",
       "Pages légales et politique de confidentialité",
+    ],
+  },
+  {
+    slug: "amethyste",
+    client: "Améthyste",
+    url: "https://amethystehairproductscanada.ca/",
+    domain: "amethystehairproductscanada.ca",
+    sector: "Soins capillaires professionnels",
+    location: "Québec",
+    year: "2026",
+    tag: "Boutique en ligne · Espace pro",
+    teaser:
+      "Boutique en ligne et portail professionnel pour une marque de soins capillaires fabriquée au Québec.",
+    image: "/travaux/amethyste.jpg",
+    imageAlt:
+      "Page d'accueil du site Améthyste, marque de soins capillaires professionnels au Québec",
+    title: "Améthyste — boutique en ligne et portail professionnel",
+    metaTitle: "Améthyste — étude de cas boutique en ligne",
+    metaDescription:
+      "Étude de cas : boutique en ligne bilingue et portail professionnel pour Améthyste, marque de soins capillaires fabriquée au Québec.",
+    intro:
+      "Améthyste conçoit et fabrique au Québec des soins capillaires professionnels haut de gamme. La marque vend à la fois au grand public et aux salons, deux clientèles avec des besoins complètement différents — et un seul site à construire.",
+    sections: [
+      {
+        heading: "Le mandat",
+        paragraphs: [
+          "Améthyste avait besoin d'une boutique en ligne capable de soutenir un positionnement premium, sans ressembler à un gabarit de plateforme e-commerce reconnaissable au premier coup d'œil. Le produit se vend par la sensation qu'il dégage : la présentation devait être à la hauteur de la formule.",
+          "Deuxième contrainte, plus structurante : la marque distribue aussi ses produits à des salons professionnels. Ces clients-là n'achètent pas au même prix, ni dans les mêmes quantités, ni avec le même parcours que le grand public. Il fallait deux expériences distinctes dans un seul site cohérent.",
+        ],
+      },
+      {
+        heading: "La réponse",
+        paragraphs: [
+          "Le site public est une boutique complète : catalogue, fiches produits détaillées, panier et paiement sécurisé. Chaque produit a sa propre page indexable, avec son contenu propre — la base pour être trouvé sur des recherches précises comme un nom de formule ou un type de soin.",
+          "En parallèle, un espace professionnel protégé par authentification donne aux salons partenaires leur propre accès. À côté, une section formation et un guide d'entretien, parce qu'une marque de soins professionnels vend autant son expertise que ses bouteilles.",
+          "Le tout est bilingue français-anglais, avec une section indiquant où trouver Améthyste en points de vente physiques.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Type", value: "Boutique en ligne + portail B2B" },
+      { label: "Secteur", value: "Cosmétique · Soins capillaires" },
+      { label: "Langues", value: "Français, anglais" },
+      { label: "Année", value: "2026" },
+    ],
+    delivered: [
+      "Catalogue et fiches produits indexables individuellement",
+      "Panier et paiement sécurisé",
+      "Espace professionnel avec authentification",
+      "Section formation et guide d'entretien",
+      "Localisateur de points de vente",
+      "Site bilingue français-anglais",
     ],
   },
   {
