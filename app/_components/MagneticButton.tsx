@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring } from "motion/react";
+import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 
 type Props = {
@@ -57,9 +58,9 @@ export default function MagneticButton({
       className="inline-block"
     >
       {href ? (
-        <a href={href} className={cls} onClick={onClick}>
+        <Link href={href} className={cls} onClick={onClick}>
           {children}
-        </a>
+        </Link>
       ) : (
         <button type="button" onClick={onClick} className={cls}>
           {children}

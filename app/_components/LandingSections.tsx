@@ -198,7 +198,7 @@ export function LandingHero({
         </motion.div>
 
         {/* Une partie des visiteurs les plus pressés — donc les plus qualifiés —
-            ne remplira jamais un formulaire en quatre étapes. Le numéro doit
+            ne remplira jamais un formulaire. Le numéro doit
             être atteignable sans défiler jusqu'en bas. */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -215,7 +215,7 @@ export function LandingHero({
             514 290-1648
           </a>
           <span className="mx-2 text-white/20">·</span>
-          Réponse sous 24 h
+          Rencontre sur Teams
         </motion.p>
 
         {/* Réassurance chiffrée sous la ligne de flottaison : délai, prix,

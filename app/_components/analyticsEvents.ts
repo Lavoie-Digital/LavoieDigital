@@ -27,20 +27,14 @@ function newTransactionId() {
 }
 
 type LeadDetails = {
-  /** Type de projet choisi à l'étape 1 (site, application…). */
-  projectType?: string;
-  /** Fourchette budgétaire déclarée. */
-  budget?: string;
-  /** Échéancier souhaité. */
-  timeline?: string;
+  /** Rendez-vous réservé au calendrier, ou message écrit. */
+  method: "calendar" | "message";
+  /** Déduit de la landing d'arrivée (site ou app) ; vide ailleurs. */
+  projectType: string;
 };
 
-/** Formulaire de réservation envoyé avec succès. */
-export function trackLeadSubmitted({
-  projectType,
-  budget,
-  timeline,
-}: LeadDetails) {
+/** Rendez-vous réservé ou message envoyé avec succès. */
+export function trackLeadSubmitted({ method, projectType }: LeadDetails) {
   const consent = readConsent();
   if (!consent) return;
 
@@ -56,9 +50,8 @@ export function trackLeadSubmitted({
     gtag("event", "generate_lead", {
       send_to: GA_MEASUREMENT_ID,
       form_id: "booking",
-      project_type: projectType,
-      budget_range: budget,
-      timeline,
+      lead_method: method,
+      project_type: projectType || undefined,
     });
   }
 
@@ -87,8 +80,8 @@ export function trackLeadSubmitted({
  * et le compter gonflerait le signal d'enchère avec du bruit.
  *
  * Couvre tous les liens de contact affichés sur le site : la navigation, le
- * hero des pages publicitaires, le pied de page, et les deux liens du bloc
- * « Préfère écrire directement ? » rendu en permanence à côté du formulaire.
+ * hero des pages publicitaires, le pied de page, et les deux liens rendus en
+ * permanence sous le calendrier.
  *
  * Seule exception assumée : les adresses de la politique de confidentialité.
  * Elles portent un sujet « Protection des renseignements personnels » et servent

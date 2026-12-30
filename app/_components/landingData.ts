@@ -199,7 +199,7 @@ export type Landing = {
   ctaText: string;
   /**
    * Présélection de la première étape du formulaire. Doit correspondre à une
-   * valeur de `PROJECT_TYPES` dans Booking.tsx. La page d'arrivée dit déjà quel
+   * valeur de `PROJECT_TYPE_LABEL` dans _lib/email.ts. La page d'arrivée dit déjà quel
    * est le besoin : c'est une question de moins à poser.
    */
   bookingProjectType: "site" | "app";

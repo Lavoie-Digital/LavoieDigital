@@ -269,8 +269,8 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
           className="mt-5 flex flex-col items-center gap-3 sm:mt-8 sm:flex-row sm:gap-4"
         >
-          <MagneticButton href="/booking">
-            Réserver un appel
+          <MagneticButton href="#booking">
+            Réserver un appel gratuit
             <svg
               width="14"
               height="14"

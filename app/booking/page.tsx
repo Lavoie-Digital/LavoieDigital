@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Booking from "../_components/Booking";
-import PageNav from "../_components/PageNav";
 
 const DESCRIPTION =
-  "Quelques questions pour cadrer votre projet web ou application. Réponse sous 24 heures et appel découverte gratuit, sans engagement.";
+  "Choisissez un moment en après-midi pour un appel découverte gratuit de 30 minutes sur Teams, sans engagement. Lien de rencontre envoyé immédiatement.";
 
 export const metadata: Metadata = {
   title: "Réserver un appel — Consultation gratuite",
@@ -32,12 +31,9 @@ export const metadata: Metadata = {
 export default function BookingPage() {
   return (
     <>
-      <div className="h-24" />
+      <div className="h-16" />
+      {/* Pas de navigation de fin de page : ici, la seule suite est de réserver. */}
       <Booking />
-      <PageNav
-        prev={{ href: "/difference", label: "Différence", eyebrow: "Retour — 04" }}
-        next={{ href: "/", label: "Accueil", eyebrow: "Revenir au début" }}
-      />
     </>
   );
 }

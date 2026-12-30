@@ -7,7 +7,7 @@ const DESCRIPTION =
   "Politique de confidentialité de Lavoie Digital, conforme à la Loi 25 du Québec : renseignements recueillis, témoins, finalités, consentement, conservation, droits et recours.";
 
 /** Date de la dernière révision de fond. À mettre à jour à chaque modification. */
-const LAST_UPDATED = "17 novembre 2026";
+const LAST_UPDATED = "29 décembre 2026";
 
 export const metadata: Metadata = {
   // Pas de nom de marque ici — le template racine ajoute déjà " — Lavoie Digital".
@@ -40,7 +40,7 @@ const SUMMARY = [
   },
   {
     title: "Ce que vous nous donnez",
-    body: "Uniquement ce que vous inscrivez au formulaire ou nous écrivez : nom, courriel, entreprise, téléphone, contexte du projet.",
+    body: "Uniquement ce que vous inscrivez en réservant ou nous écrivez : nom, courriel, téléphone si vous le souhaitez, moment choisi, message.",
   },
   {
     title: "Jamais revendu",
@@ -103,22 +103,23 @@ const SECTIONS: Section[] = [
           site.
         </P>
 
-        <SubTitle>Formulaire de réservation</SubTitle>
+        <SubTitle>Prise de rendez-vous et formulaire de message</SubTitle>
         <P>
-          Lorsque vous remplissez le formulaire de la page{" "}
+          Lorsque vous réservez un appel ou nous envoyez un message depuis le
+          calendrier (page{" "}
           <Link href="/booking" className="link-underline text-white/85">
             Réserver
           </Link>
-          , nous recueillons :
+          , accueil et pages de services), nous recueillons :
         </P>
         <List
           items={[
-            "Votre nom complet (obligatoire)",
+            "Votre nom (obligatoire)",
             "Votre adresse courriel (obligatoire)",
-            "Le nom de votre entreprise (facultatif)",
-            "Votre numéro de téléphone (facultatif)",
-            "Le type de projet, la fourchette budgétaire et l'échéancier souhaité",
-            "Le message décrivant votre projet, ainsi que tout renseignement que vous choisissez d'y inclure",
+            "Le jour et l'heure du rendez-vous, si vous en réservez un",
+            "Votre numéro de téléphone, si vous réservez un rendez-vous (facultatif)",
+            "Votre message, si vous nous écrivez (facultatif)",
+            "Le service présenté sur la page d'où vient votre demande (site web ou application), lorsqu'il s'applique",
           ]}
         />
         <P>
@@ -161,8 +162,8 @@ const SECTIONS: Section[] = [
         <P>
           Si vous acceptez la catégorie « publicité », Google Ads enregistre
           l&apos;identifiant de l&apos;annonce sur laquelle vous avez cliqué et,
-          le cas échéant, le fait qu&apos;une demande de soumission a été
-          envoyée. Rien de ce que vous écrivez dans le formulaire ne lui est
+          le cas échéant, le fait qu&apos;un rendez-vous a été réservé ou
+          qu&apos;un message a été envoyé. Rien de ce que vous écrivez dans le formulaire ne lui est
           transmis.
         </P>
         <P>
@@ -199,7 +200,7 @@ const SECTIONS: Section[] = [
         <List
           items={[
             "Répondre à votre demande, planifier un appel découverte et préparer une proposition adaptée à votre projet.",
-            "Vous transmettre le courriel de confirmation qui accuse réception de votre demande.",
+            "Vous transmettre l'invitation et la confirmation du rendez-vous avec son lien Teams, ou le courriel qui accuse réception de votre message.",
             "Assurer le suivi de la relation d'affaires : échéancier, livrables, facturation et soutien après la mise en ligne.",
             "Respecter nos obligations légales, fiscales et comptables.",
             "Maintenir la sécurité du site, prévenir la fraude et les envois automatisés abusifs.",
@@ -419,8 +420,13 @@ const SECTIONS: Section[] = [
           rows={[
             [
               "Twilio SendGrid",
-              "Envoi des courriels transactionnels : notification de votre demande et accusé de réception qui vous est destiné.",
+              "Envoi des courriels transactionnels : notification de votre demande, confirmation de votre rendez-vous et accusé de réception de votre message.",
               "États-Unis",
+            ],
+            [
+              "Microsoft Corporation — Microsoft 365",
+              "Calendrier Outlook où votre rendez-vous est inscrit (nom, courriel, date et heure), envoi de l'invitation, rencontre vidéo sur Teams et boîte courriel du studio.",
+              "Canada, États-Unis et autres pays où Microsoft exploite ses services",
             ],
             [
               "Google LLC — Firebase App Hosting",
@@ -440,12 +446,12 @@ const SECTIONS: Section[] = [
           ]}
         />
         <P>
-          Les trois dernières lignes ne s&apos;activent qu&apos;avec votre
+          Les deux dernières lignes ne s&apos;activent qu&apos;avec votre
           consentement : en son absence, aucune donnée ne quitte votre navigateur
-          en direction de Google. Nous ne transmettons jamais votre nom, votre
+          en direction de ces deux outils. Nous ne transmettons jamais votre nom, votre
           courriel ni votre numéro de téléphone à ces outils — même après
-          acceptation, seules les caractéristiques non nominatives de la demande
-          (type de projet, fourchette budgétaire, échéancier) accompagnent
+          acceptation, seules des caractéristiques non nominatives (rendez-vous
+          ou message, service présenté sur la page) accompagnent
           l&apos;événement de conversion.
         </P>
         <P>
@@ -473,7 +479,7 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <P>
-          Certains de nos prestataires sont établis aux États-Unis. Vos
+          Plusieurs de nos prestataires sont établis aux États-Unis. Vos
           renseignements peuvent donc être hébergés ou traités à
           l&apos;extérieur du Québec, dans une juridiction dont le régime de
           protection diffère du droit québécois et où des autorités
@@ -594,7 +600,7 @@ const SECTIONS: Section[] = [
         <List
           items={[
             "Chiffrement de bout en bout des communications avec le site (HTTPS/TLS obligatoire).",
-            "Aucune base de données de prospects exposée publiquement : les demandes du formulaire sont acheminées par courriel, sans stockage sur le site.",
+            "Aucune base de données de prospects exposée publiquement : les rendez-vous vont dans notre calendrier et les messages dans notre boîte courriel, sans base de données sur le site.",
             "Accès aux boîtes courriel et aux outils protégé par mots de passe robustes et authentification à deux facteurs.",
             "Clés d'accès aux services tiers conservées en variables d'environnement chiffrées, jamais dans le code source.",
             "Validation et échappement des données soumises par formulaire pour prévenir les injections.",

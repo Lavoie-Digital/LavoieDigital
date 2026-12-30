@@ -1,3 +1,4 @@
+import Booking from "./_components/Booking";
 import Faq from "./_components/Faq";
 import { FAQ_ITEMS } from "./_components/faqData";
 import FounderSignature from "./_components/FounderSignature";
@@ -33,6 +34,9 @@ export default function Home() {
       <Reviews />
       <FounderSignature />
       <Faq />
+      {/* Même calendrier que /booking : le bouton du hero y défile, sans
+          chargement de page entre l'intérêt et la réservation. */}
+      <Booking titleAs="h2" />
       <PageNav
         next={{ href: "/services", label: "Services", eyebrow: "Suivant — 01" }}
       />

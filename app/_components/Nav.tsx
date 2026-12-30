@@ -33,6 +33,8 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const isLanding = LANDING_ROUTES.has(pathname);
+  // Le calendrier est rendu au bas de ces pages : on y défile, sans charger /booking.
+  const hasCalendar = isLanding || pathname === "/" || pathname === "/booking";
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
 
@@ -135,7 +137,7 @@ export default function Nav() {
             )}
 
             <Link
-              href={isLanding ? "#booking" : "/booking"}
+              href={hasCalendar ? "#booking" : "/booking"}
               onClick={() => setMenuOpen(false)}
               className="group relative inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-black transition-all duration-300 hover:gap-2.5 hover:bg-white/90"
             >

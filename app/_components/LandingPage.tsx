@@ -12,7 +12,7 @@ const SITE_URL = "https://lavoiedigital.ca";
  * Each page owns its own `metadata` export; only the body lives here.
  *
  * Ces deux pages reçoivent le trafic Google Ads, ce qui impose deux écarts par
- * rapport aux autres routes : le formulaire est rendu ici même plutôt que lié
+ * rapport aux autres routes : le calendrier est rendu ici même plutôt que lié
  * vers /booking, et il n'y a aucune navigation de fin de page. Un visiteur
  * payant qui vient de lire la page au complet est au sommet de son intention —
  * lui proposer un autre service à ce moment-là est la fuite la plus chère de
@@ -89,7 +89,7 @@ export default function LandingPage({ data }: { data: Landing }) {
         eyebrow="Réserver"
         title={data.ctaTitle}
         sub={data.ctaText}
-        defaultProjectType={data.bookingProjectType}
+        projectType={data.bookingProjectType}
       />
     </>
   );
