@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import About from "../_components/About";
-import PageNav from "../_components/PageNav";
 
 const SITE_URL = "https://lavoiedigital.ca";
 
@@ -76,10 +75,6 @@ export default function AProposPage() {
       />
       <div className="h-24" />
       <About />
-      <PageNav
-        prev={{ href: "/difference", label: "Différence", eyebrow: "Précédent — 04" }}
-        next={{ href: "/booking", label: "Réserver un appel", eyebrow: "Prêt à démarrer ?" }}
-      />
     </>
   );
 }

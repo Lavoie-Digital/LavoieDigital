@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import PageNav from "../_components/PageNav";
 import Process from "../_components/Process";
 
 const DESCRIPTION =
@@ -34,14 +33,6 @@ export default function ApprochePage() {
     <>
       <div className="h-24" />
       <Process />
-      <PageNav
-        prev={{ href: "/travaux", label: "Travaux", eyebrow: "Précédent — 02" }}
-        next={{
-          href: "/difference",
-          label: "Différence",
-          eyebrow: "Suivant — 04",
-        }}
-      />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import PageNav from "../_components/PageNav";
 import Projects from "../_components/Projects";
 import { PROJECTS } from "../_components/projectsData";
 
@@ -78,10 +77,6 @@ export default function TravauxPage() {
       />
       <div className="h-24" />
       <Projects />
-      <PageNav
-        prev={{ href: "/services", label: "Services", eyebrow: "Précédent — 01" }}
-        next={{ href: "/approche", label: "Approche", eyebrow: "Suivant — 03" }}
-      />
     </>
   );
 }

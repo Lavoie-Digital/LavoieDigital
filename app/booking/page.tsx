@@ -32,7 +32,6 @@ export default function BookingPage() {
   return (
     <>
       <div className="h-16" />
-      {/* Pas de navigation de fin de page : ici, la seule suite est de réserver. */}
       <Booking />
     </>
   );

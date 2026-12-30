@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import PageNav from "../_components/PageNav";
 import Services from "../_components/Services";
 
 const DESCRIPTION =
@@ -37,10 +36,6 @@ export default function ServicesPage() {
     <>
       <div className="h-24" />
       <Services />
-      <PageNav
-        prev={{ href: "/", label: "Accueil", eyebrow: "Retour" }}
-        next={{ href: "/travaux", label: "Travaux", eyebrow: "Suivant — 02" }}
-      />
     </>
   );
 }
