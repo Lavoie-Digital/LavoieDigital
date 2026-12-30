@@ -30,6 +30,12 @@ const MIN_NOTICE_MS = 3 * 60 * 60 * 1000;
  */
 export const HORIZON_DAYS = 77;
 
+/**
+ * Absences ponctuelles, « AAAA-MM-JJ ». Une date passée peut être retirée sans
+ * conséquence. Bloquer la journée dans Outlook (« Occupé ») a le même effet.
+ */
+const DAYS_OFF = new Set(["2027-01-04"]);
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const partsFormat = new Intl.DateTimeFormat("en-CA", {
@@ -90,6 +96,48 @@ function hash(text: string) {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
+/** Dimanche de Pâques, à minuit UTC (algorithme grégorien anonyme). */
+function easter(year: number) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor((8 * b + 13) / 25);
+  const h = (19 * a + b - Math.floor(b / 4) - d + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return Date.UTC(year, Math.floor(n / 31) - 1, (n % 31) + 1);
+}
+
+/** Jours fériés du Québec, plus la veille du jour de l'An. */
+function isHoliday(day: string) {
+  const [year, month, date] = day.split("-").map(Number);
+  const time = Date.UTC(year, month - 1, date);
+  const monday = new Date(time).getUTCDay() === 1;
+
+  switch (month) {
+    case 1:
+      return date === 1;
+    case 3:
+    case 4:
+      return time === easter(year) - 2 * DAY_MS; // Vendredi saint
+    case 5:
+      return monday && date >= 18 && date <= 24; // Journée des patriotes
+    case 6:
+      return date === 24 || (monday && date === 25); // Fête nationale
+    case 7:
+      return date === 1 || (monday && date === 2); // Fête du Canada
+    case 9:
+      return monday && date <= 7; // Fête du Travail
+    case 10:
+      return monday && date >= 8 && date <= 14; // Action de grâce
+    case 12:
+      return date === 25 || date === 31;
+    default:
+      return false;
+  }
+}
+
 /** Heures offertes ce jour-là, en minutes depuis minuit. */
 function offeredMinutes(day: string, weekday: number) {
   const monday = new Date(Date.parse(`${day}T00:00:00Z`) - (weekday - 1) * DAY_MS)
@@ -126,6 +174,8 @@ export function candidateSlots(now = new Date()): Date[] {
     if (weekday === 0 || weekday === 6) continue;
 
     const day = date.toISOString().slice(0, 10);
+    if (isHoliday(day) || DAYS_OFF.has(day)) continue;
+
     for (const minute of offeredMinutes(day, weekday)) {
       const start = fromLocal(day, minute);
       if (start.getTime() >= earliest) slots.push(start);
